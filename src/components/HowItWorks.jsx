@@ -1,8 +1,8 @@
-import React from "react";
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { Calendar, MessageSquare, Stethoscope, Heart } from "lucide-react";
 
-const HowItWorks = () => {
+const HowItWorks = memo(() => {
   const steps = [
     {
       icon: Calendar,
@@ -90,6 +90,8 @@ const HowItWorks = () => {
       </div>
     </section>
   );
-};
+});
+
+HowItWorks.displayName = 'HowItWorks';
 
 export default HowItWorks;

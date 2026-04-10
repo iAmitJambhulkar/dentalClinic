@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useCallback, memo } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, Phone, AlertCircle } from 'lucide-react';
 import { services, openingHours } from '../mockData';
 
-const BookingSection = () => {
+const BookingSection = memo(() => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -14,17 +14,18 @@ const BookingSection = () => {
     notes: ''
   });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const handleChange = useCallback((e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = useCallback((e) => {
     e.preventDefault();
     alert('Appointment request submitted! We will contact you shortly.');
-  };
+  }, []);
 
   return (
     <section id="booking" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
@@ -272,6 +273,8 @@ const BookingSection = () => {
       </div>
     </section>
   );
-};
+});
+
+BookingSection.displayName = 'BookingSection';
 
 export default BookingSection;

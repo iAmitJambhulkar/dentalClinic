@@ -1,8 +1,8 @@
-import React from 'react';
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, MapPin, Clock } from 'lucide-react';
 
-const HeroSection = () => {
+const HeroSection = memo(() => {
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-16 sm:pt-20">
       {/* Background Image */}
@@ -102,6 +102,8 @@ const HeroSection = () => {
       </motion.div>
     </section>
   );
-};
+});
+
+HeroSection.displayName = 'HeroSection';
 
 export default HeroSection;

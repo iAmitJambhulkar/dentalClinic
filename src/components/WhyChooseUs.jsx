@@ -1,13 +1,13 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
 import { Users, Award, Heart, Clock } from 'lucide-react';
 
-const AnimatedCounter = ({ value, suffix = '', duration = 2 }) => {
+const AnimatedCounter = memo(({ value, suffix = '', duration = 2 }) => {
   const ref = useRef(null);
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { duration: duration * 1000 });
-  const isInView = useInView(ref, { once: true });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
@@ -18,7 +18,6 @@ const AnimatedCounter = ({ value, suffix = '', duration = 2 }) => {
 
   useEffect(() => {
     const unsubscribe = springValue.on('change', (latest) => {
-      // Ensure the value never exceeds the target
       const roundedValue = Math.floor(latest);
       setDisplayValue(Math.min(roundedValue, value));
     });
@@ -31,14 +30,16 @@ const AnimatedCounter = ({ value, suffix = '', duration = 2 }) => {
       {displayValue}{suffix}
     </span>
   );
-};
+});
 
-const StatCard = ({ icon: Icon, value, suffix, label, delay }) => {
+AnimatedCounter.displayName = 'AnimatedCounter';
+
+const StatCard = memo(({ icon: Icon, value, suffix, label, delay }) => {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay }}
       className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow"
     >
@@ -55,7 +56,9 @@ const StatCard = ({ icon: Icon, value, suffix, label, delay }) => {
       </div>
     </motion.div>
   );
-};
+});
+
+StatCard.displayName = 'StatCard';
 
 const WhyChooseUs = () => {
   const stats = [

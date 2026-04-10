@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import { useState, useCallback, memo } from 'react';
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
-const Footer = () => {
+const Footer = memo(() => {
   const [email, setEmail] = useState('');
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = useCallback((e) => {
     e.preventDefault();
     alert('Thank you for subscribing to our newsletter!');
     setEmail('');
-  };
+  }, []);
 
   const quickLinks = [
     { name: 'Home', href: '#home' },
@@ -144,6 +144,8 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
+});
+
+Footer.displayName = 'Footer';
 
 export default Footer;

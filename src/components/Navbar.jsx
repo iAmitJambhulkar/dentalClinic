@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
@@ -6,10 +6,19 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 20);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -20,6 +29,10 @@ const Navbar = () => {
     { name: 'How It Works', href: '#how-it-works' },
     { name: 'Results', href: '#results' }
   ];
+
+  const handleLinkClick = useCallback(() => {
+    setIsMobileMenuOpen(false);
+  }, []);
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -77,7 +90,7 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={handleLinkClick}
                   className="text-gray-700 hover:text-[#008080] transition-colors duration-200 font-medium py-2"
                 >
                   {link.name}
@@ -85,7 +98,7 @@ const Navbar = () => {
               ))}
               <a
                 href="#booking"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={handleLinkClick}
                 className="bg-[#00B2A9] text-white px-6 py-3 rounded-full font-semibold text-center hover:bg-[#4ED4D4] transition-colors duration-200"
               >
                 Book Now

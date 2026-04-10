@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { MoveHorizontal } from 'lucide-react';
 
@@ -7,7 +7,7 @@ const InteractiveBeforeAfter = () => {
   const containerRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const handleMove = (clientX) => {
+  const handleMove = useCallback((clientX) => {
     if (!containerRef.current) return;
     
     const rect = containerRef.current.getBoundingClientRect();
@@ -15,21 +15,23 @@ const InteractiveBeforeAfter = () => {
     const percentage = (x / rect.width) * 100;
     
     setSliderPosition(Math.min(Math.max(percentage, 0), 100));
-  };
+  }, []);
 
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
+  const handleMouseDown = useCallback(() => setIsDragging(true), []);
+  const handleMouseUp = useCallback(() => setIsDragging(false), []);
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = useCallback((e) => {
     if (!isDragging) return;
+    e.preventDefault();
     handleMove(e.clientX);
-  };
+  }, [isDragging, handleMove]);
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = useCallback((e) => {
     if (e.touches.length > 0) {
+      e.preventDefault();
       handleMove(e.touches[0].clientX);
     }
-  };
+  }, [handleMove]);
 
   return (
     <section id="results" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-slate-50">
@@ -58,7 +60,7 @@ const InteractiveBeforeAfter = () => {
         >
           <div
             ref={containerRef}
-            className="relative w-full h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl cursor-ew-resize select-none"
+            className="relative w-full h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl cursor-ew-resize select-none touch-none"
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
